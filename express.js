@@ -1,5 +1,6 @@
 import express from "express";
 import { db, users } from "./db.js";
+import { Book } from "./models/book.js";
 const app = express();
 
 app.use(express.json());
@@ -45,16 +46,26 @@ app.post("/api/books", (req, res) => {
   const favorite = req.body.favorite;
   const fileCover = req.body.fileCover;
   const fileName = req.body.fileName;
+  const id = String(db.length + 1);
+  // const newOperation = {
+  //   id: String(db.length + 1),
+  //   title: title,
+  //   description: description,
+  //   authors: authors,
+  //   favorite: favorite,
+  //   fileCover: fileCover,
+  //   fileName: fileName,
+  // };
+  const newOperation = new Book(
+    id,
+    title,
+    description,
+    authors,
+    favorite,
+    fileCover,
+    fileName,
+  );
 
-  const newOperation = {
-    id: String(db.length + 1),
-    title: title,
-    description: description,
-    authors: authors,
-    favorite: favorite,
-    fileCover: fileCover,
-    fileName: fileName,
-  };
   db.push(newOperation);
   res.status(201).json(newOperation);
 });
@@ -75,13 +86,13 @@ app.put("/api/books/:id", (req, res) => {
     return res.status(404).send("Книга не найдена");
   }
 
-  operation.title = title;
-  operation.description = description;
-  operation.authors = authors;
-  operation.favorite = favorite;
-  operation.fileCover = fileCover;
-  operation.fileName = fileName;
-
+  // operation.title = title;
+  // operation.description = description;
+  // operation.authors = authors;
+  // operation.favorite = favorite;
+  // operation.fileCover = fileCover;
+  // operation.fileName = fileName;
+  operation.update(title, description, authors, favorite, fileCover, fileName);
   res.json(operation);
 });
 app.delete("/api/books/:id", (req, res) => {
