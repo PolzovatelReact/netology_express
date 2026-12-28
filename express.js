@@ -1,6 +1,7 @@
 import express from "express";
 import { db, users } from "./db.js";
 import { Book } from "./models/book.js";
+import { User } from "./models/user.js";
 const app = express();
 
 app.use(express.json());
@@ -9,10 +10,14 @@ app.post("/api/user/login", (req, res) => {
 
   console.log("Тело запроса:", req.body);
   console.log("Почта:", mail);
-  const user = {
-    id: String(users.length + 1),
-    mail: mail,
-  };
+  const id = String(users.length + 1);
+
+  const user = new User(id, mail);
+
+  // const user = {
+  //   id: String(users.length + 1),
+  //   mail: mail,
+  // };
   users.push(user);
   console.log("Массив пользователей:", users);
   res.status(201).json(user);
@@ -47,15 +52,7 @@ app.post("/api/books", (req, res) => {
   const fileCover = req.body.fileCover;
   const fileName = req.body.fileName;
   const id = String(db.length + 1);
-  // const newOperation = {
-  //   id: String(db.length + 1),
-  //   title: title,
-  //   description: description,
-  //   authors: authors,
-  //   favorite: favorite,
-  //   fileCover: fileCover,
-  //   fileName: fileName,
-  // };
+
   const newOperation = new Book(
     id,
     title,
