@@ -7,7 +7,7 @@ export class Book {
     favorite,
     fileCover,
     fileName,
-    fileBook,
+    fileBook = "",
   ) {
     this.id = id;
     this.title = title;

@@ -23,7 +23,7 @@ app.use("/api/books", booksRouter);
 app.use("/api/books/:id", booksRouter);
 app.use("/api/books", booksRouter);
 app.use("/api/books/:id", booksRouter);
-app.use("/api/books/:id", booksRouter);
+app.use("/api/books/:id/download", booksRouter);
 
 app.listen(3031, () => {
   console.log("http://localhost:3031");
